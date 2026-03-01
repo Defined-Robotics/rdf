@@ -1,0 +1,22 @@
+# Minimal robot — differential drive only, no camera
+name: minimal_bot
+version: "0.0.1"
+description: "Minimal differential drive robot without camera"
+
+modules:
+  - name: drive_base
+    type: motor_controller
+    capabilities:
+      - name: navigation
+        type: differential_drive
+        version: "1.0"
+        parameters:
+          max_linear_velocity: 0.3
+          max_angular_velocity: 0.8
+          wheel_separation: 0.287
+          wheel_radius: 0.033
+      - name: odometry
+        type: wheel_encoders
+        version: "1.0"
+        parameters:
+          ticks_per_revolution: 4096

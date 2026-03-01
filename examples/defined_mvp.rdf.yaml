@@ -1,0 +1,32 @@
+# Defined Robotics MVP — Simulated differential-drive robot with camera
+name: defined_mvp
+version: "0.0.1"
+description: "Simulated MVP robot: differential drive base with RGB camera"
+
+modules:
+  - name: drive_base
+    type: motor_controller
+    capabilities:
+      - name: navigation
+        type: differential_drive
+        version: "1.0"
+        parameters:
+          max_linear_velocity: 0.5    # m/s
+          max_angular_velocity: 1.0   # rad/s
+          wheel_separation: 0.287     # meters
+          wheel_radius: 0.033         # meters
+      - name: odometry
+        type: wheel_encoders
+        version: "1.0"
+        parameters:
+          ticks_per_revolution: 4096
+
+  - name: camera_module
+    type: camera
+    capabilities:
+      - name: vision
+        type: rgb_camera
+        version: "1.0"
+        parameters:
+          resolution: [640, 480]
+          fps: 30

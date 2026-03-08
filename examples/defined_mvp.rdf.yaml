@@ -1,7 +1,7 @@
 # Defined Robotics MVP — Simulated differential-drive robot with camera
 name: defined_mvp
 version: "0.0.1"
-description: "Simulated MVP robot: differential drive base with RGB camera"
+description: "Simulated MVP robot: differential drive base with 2D LiDAR and RGB camera"
 
 modules:
   - name: drive_base
@@ -13,13 +13,27 @@ modules:
         parameters:
           max_linear_velocity: 0.5    # m/s
           max_angular_velocity: 1.0   # rad/s
-          wheel_separation: 0.287     # meters
+          wheel_separation: 0.160     # meters
           wheel_radius: 0.033         # meters
       - name: odometry
         type: wheel_encoders
         version: "1.0"
         parameters:
           ticks_per_revolution: 4096
+
+  - name: lidar_module
+    type: sensor
+    capabilities:
+      - name: lidar_2d
+        type: lidar_2d
+        version: "1.0"
+        parameters:
+          range_min: 0.12          # meters
+          range_max: 3.5           # meters
+          angle_range: 360         # degrees
+          samples: 360
+          update_rate: 5.5         # Hz
+          scan_topic: "/scan"
 
   - name: camera_module
     type: camera

@@ -1,0 +1,420 @@
+{
+  "$defs": {
+    "BoxGeometry": {
+      "properties": {
+        "size": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Size",
+          "type": "array"
+        }
+      },
+      "required": [
+        "size"
+      ],
+      "title": "BoxGeometry",
+      "type": "object"
+    },
+    "Capability": {
+      "description": "A single capability that a robot module provides.",
+      "properties": {
+        "name": {
+          "description": "Capability identifier (e.g. 'differential_drive')",
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "description": "Capability type from CapabilityType enum or custom string",
+          "title": "Type",
+          "type": "string"
+        },
+        "version": {
+          "default": "1.0",
+          "description": "Capability version",
+          "title": "Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "description": "Capability-specific parameters",
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "Capability",
+      "type": "object"
+    },
+    "CylinderGeometry": {
+      "properties": {
+        "radius": {
+          "title": "Radius",
+          "type": "number"
+        },
+        "length": {
+          "title": "Length",
+          "type": "number"
+        }
+      },
+      "required": [
+        "radius",
+        "length"
+      ],
+      "title": "CylinderGeometry",
+      "type": "object"
+    },
+    "Inertia": {
+      "properties": {
+        "ixx": {
+          "default": 0.0,
+          "title": "Ixx",
+          "type": "number"
+        },
+        "ixy": {
+          "default": 0.0,
+          "title": "Ixy",
+          "type": "number"
+        },
+        "ixz": {
+          "default": 0.0,
+          "title": "Ixz",
+          "type": "number"
+        },
+        "iyy": {
+          "default": 0.0,
+          "title": "Iyy",
+          "type": "number"
+        },
+        "iyz": {
+          "default": 0.0,
+          "title": "Iyz",
+          "type": "number"
+        },
+        "izz": {
+          "default": 0.0,
+          "title": "Izz",
+          "type": "number"
+        }
+      },
+      "title": "Inertia",
+      "type": "object"
+    },
+    "Joint": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "string"
+        },
+        "child": {
+          "title": "Child",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "axis": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Axis"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limit"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "parent",
+        "child"
+      ],
+      "title": "Joint",
+      "type": "object"
+    },
+    "Link": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "mass": {
+          "default": 0.0,
+          "title": "Mass",
+          "type": "number"
+        },
+        "inertia": {
+          "$ref": "#/$defs/Inertia"
+        },
+        "visual": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LinkGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "collision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LinkGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Link",
+      "type": "object"
+    },
+    "LinkGeometry": {
+      "properties": {
+        "mesh": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeshGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoxGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cylinder": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CylinderGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sphere": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SphereGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "LinkGeometry",
+      "type": "object"
+    },
+    "MeshGeometry": {
+      "properties": {
+        "filename": {
+          "title": "Filename",
+          "type": "string"
+        }
+      },
+      "required": [
+        "filename"
+      ],
+      "title": "MeshGeometry",
+      "type": "object"
+    },
+    "Module": {
+      "description": "A hardware module that provides capabilities.",
+      "properties": {
+        "name": {
+          "description": "Module identifier (e.g. 'drive_base')",
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "description": "Module type (e.g. 'motor_controller')",
+          "title": "Type",
+          "type": "string"
+        },
+        "capabilities": {
+          "items": {
+            "$ref": "#/$defs/Capability"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "description": "Module-specific parameters",
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "Module",
+      "type": "object"
+    },
+    "Origin": {
+      "properties": {
+        "xyz": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Xyz",
+          "type": "array"
+        },
+        "rpy": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Rpy",
+          "type": "array"
+        }
+      },
+      "title": "Origin",
+      "type": "object"
+    },
+    "PhysicalDescription": {
+      "properties": {
+        "meshes_package": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Meshes Package"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "joints": {
+          "items": {
+            "$ref": "#/$defs/Joint"
+          },
+          "title": "Joints",
+          "type": "array"
+        }
+      },
+      "title": "PhysicalDescription",
+      "type": "object"
+    },
+    "SphereGeometry": {
+      "properties": {
+        "radius": {
+          "title": "Radius",
+          "type": "number"
+        }
+      },
+      "required": [
+        "radius"
+      ],
+      "title": "SphereGeometry",
+      "type": "object"
+    }
+  },
+  "description": "Top-level robot description.",
+  "properties": {
+    "name": {
+      "description": "Robot name",
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "default": "0.0.1",
+      "description": "RDF version",
+      "title": "Version",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "description": "Human-readable description",
+      "title": "Description",
+      "type": "string"
+    },
+    "modules": {
+      "items": {
+        "$ref": "#/$defs/Module"
+      },
+      "title": "Modules",
+      "type": "array"
+    },
+    "physical": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PhysicalDescription"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional physical/kinematic description"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "Robot",
+  "type": "object"
+}

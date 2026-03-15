@@ -113,7 +113,14 @@ class Robot(BaseModel):
     version: str = Field(default="0.0.1", description="RDF version")
     description: str = Field(default="", description="Human-readable description")
     modules: list[Module] = Field(default_factory=list)
-    physical: PhysicalDescription | None = Field(default=None, description="Optional physical/kinematic description")
+    physical: PhysicalDescription | None = Field(
+        default=None,
+        description="Optional physical/kinematic description (inline or loaded via physical_file)",
+    )
+    physical_file: str | None = Field(
+        default=None,
+        description="Path to external physical description YAML, resolved relative to the RDF file",
+    )
 
     @property
     def capabilities(self) -> list[Capability]:

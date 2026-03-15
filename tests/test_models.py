@@ -99,6 +99,33 @@ class TestParser:
         assert nav_cap.parameters["wheel_separation"] == 0.160
         assert nav_cap.parameters["wheel_radius"] == 0.033
 
+    def test_physical_file_import(self):
+        """physical_file should be resolved and merged into the physical field."""
+        robot = load(EXAMPLES_DIR / "defined_mvp.rdf.yaml")
+        assert robot.physical is not None
+        assert len(robot.physical.links) > 0
+        assert len(robot.physical.joints) > 0
+        # Verify wheel links exist from the imported file.
+        link_names = {link.name for link in robot.physical.links}
+        assert "wheel_left_link" in link_names
+        assert "wheel_right_link" in link_names
+
+    def test_physical_file_not_found(self):
+        """Referencing a missing physical_file should raise FileNotFoundError."""
+        import tempfile
+        import yaml as _yaml
+
+        data = {
+            "name": "test",
+            "physical_file": "nonexistent.yaml",
+            "modules": [],
+        }
+        with tempfile.NamedTemporaryFile(suffix=".rdf.yaml", mode="w", delete=False) as f:
+            _yaml.dump(data, f)
+            tmp_path = f.name
+        with pytest.raises(FileNotFoundError):
+            load(tmp_path)
+
 
 # ---------------------------------------------------------------------------
 # Registry

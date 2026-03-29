@@ -7,7 +7,7 @@ name = "defined-rdf"
 version = "0.0.1"
 description = "Robot Description Framework — capability-first robot descriptions"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.9"
 license = "Apache-2.0"
 dependencies = [
     "pydantic>=2.0",

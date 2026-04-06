@@ -9,6 +9,12 @@ class CapabilityRegistry:
     """Registry of capabilities available on the current robot."""
 
     def __init__(self, robot: Robot) -> None:
+        """Initialise the registry from a validated Robot model.
+
+        Args:
+            robot: A schema-valid Robot instance whose capabilities will be
+                indexed by type for fast lookup.
+        """
         self._robot = robot
         self._capabilities: dict[str, Capability] = {
             cap.type: cap for cap in robot.capabilities
@@ -16,6 +22,7 @@ class CapabilityRegistry:
 
     @property
     def robot_name(self) -> str:
+        """Return the robot's name."""
         return self._robot.name
 
     def has(self, capability_type: str) -> bool:

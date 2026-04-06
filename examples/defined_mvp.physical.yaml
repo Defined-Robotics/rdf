@@ -1,0 +1,89 @@
+# Physical description for defined_mvp
+# Imported by defined_mvp.rdf.yaml via physical_file
+
+links:
+  - name: base_footprint
+    mass: 0.0
+
+  - name: base_link
+    mass: 1.0
+    collision:
+      box:
+        size: [0.140, 0.180, 0.140]
+
+  - name: wheel_left_link
+    mass: 0.028
+    collision:
+      cylinder:
+        radius: 0.033            # must match wheel_radius in capabilities
+        length: 0.018
+
+  - name: wheel_right_link
+    mass: 0.028
+    collision:
+      cylinder:
+        radius: 0.033            # must match wheel_radius in capabilities
+        length: 0.018
+
+  - name: caster_back_link
+    mass: 0.001
+    collision:
+      sphere:
+        radius: 0.005
+
+  - name: lidar_link
+    mass: 0.114
+    collision:
+      cylinder:
+        radius: 0.050
+        length: 0.070
+
+  - name: camera_link
+    mass: 0.050
+
+joints:
+  - name: base_joint
+    type: fixed
+    parent: base_footprint
+    child: base_link
+    origin:
+      xyz: [0.0, 0.0, 0.010]
+
+  - name: wheel_left_joint
+    type: continuous
+    parent: base_link
+    child: wheel_left_link
+    origin:
+      xyz: [0.0, 0.080, 0.023]  # y = +half of wheel_separation
+      rpy: [-1.5708, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+
+  - name: wheel_right_joint
+    type: continuous
+    parent: base_link
+    child: wheel_right_link
+    origin:
+      xyz: [0.0, -0.080, 0.023] # y = -half of wheel_separation
+      rpy: [-1.5708, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+
+  - name: caster_back_joint
+    type: fixed
+    parent: base_link
+    child: caster_back_link
+    origin:
+      xyz: [-0.047, 0.0, -0.005]
+
+  - name: lidar_joint
+    type: fixed
+    parent: base_link
+    child: lidar_link
+    origin:
+      xyz: [-0.032, 0.0, 0.172]
+
+  - name: camera_joint
+    type: fixed
+    parent: base_link
+    child: camera_link
+    origin:
+      xyz: [0.060, 0.0, 0.100]

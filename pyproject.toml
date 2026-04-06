@@ -24,4 +24,4 @@ dev = [
 packages = ["src/defined_rdf"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests/unit", "tests/integration"]

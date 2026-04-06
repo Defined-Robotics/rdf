@@ -2,6 +2,7 @@
 name: defined_mvp
 version: "0.0.1"
 description: "Simulated MVP robot: differential drive base with 2D LiDAR and RGB camera"
+physical_file: defined_mvp.physical.yaml
 
 modules:
   - name: drive_base
@@ -30,10 +31,11 @@ modules:
         parameters:
           range_min: 0.12          # meters
           range_max: 3.5           # meters
-          angle_range: 360         # degrees
+          scan_angle_min: -3.14159 # rad
+          scan_angle_max:  3.14159 # rad
           samples: 360
           update_rate: 5.5         # Hz
-          scan_topic: "/scan"
+          topic: /scan
 
   - name: camera_module
     type: camera

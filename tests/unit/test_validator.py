@@ -1,5 +1,7 @@
 """Tests for semantic validation of RDF robot descriptions."""
 
+from __future__ import annotations
+
 from pathlib import Path
 
 import pytest
@@ -18,7 +20,7 @@ from defined_rdf.models import (
 from defined_rdf.parser import load
 from defined_rdf.validator import Severity, validate, validate_or_raise
 
-EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
+EXAMPLES_DIR = Path(__file__).resolve().parent.parent.parent / "examples"
 
 
 # ---------------------------------------------------------------------------

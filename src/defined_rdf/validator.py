@@ -7,9 +7,9 @@ capability parameters vs. physical description geometry and joints.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
-from typing import Callable
 
 from .models import Capability, Robot
 

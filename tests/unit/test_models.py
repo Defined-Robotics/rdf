@@ -1,14 +1,18 @@
 """Tests for defined_rdf models, parser, and registry."""
 
+from __future__ import annotations
+
+import tempfile
 from pathlib import Path
 
 import pytest
+import yaml as _yaml
 
 from defined_rdf.models import Capability, CapabilityType, Module, Robot
 from defined_rdf.parser import load
 from defined_rdf.registry import CapabilityRegistry
 
-EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
+EXAMPLES_DIR = Path(__file__).resolve().parent.parent.parent / "examples"
 
 
 # ---------------------------------------------------------------------------
@@ -112,9 +116,6 @@ class TestParser:
 
     def test_physical_file_not_found(self):
         """Referencing a missing physical_file should raise FileNotFoundError."""
-        import tempfile
-        import yaml as _yaml
-
         data = {
             "name": "test",
             "physical_file": "nonexistent.yaml",

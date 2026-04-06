@@ -8,7 +8,7 @@ on:
 
 jobs:
   ci:
-    uses: Defined-Robotics/workspace/.github/workflows/python-ci-template.yml@trunk
+    uses: Defined-Robotics/workspace/.github/workflows/python-ci-template.yml@feat/v0.0.1
     with:
       repo: rdf
       run_integration: ${{ github.event_name == 'pull_request' }}

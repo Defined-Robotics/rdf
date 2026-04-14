@@ -20,4 +20,5 @@ from __future__ import annotations
 
 __version__ = "0.0.1"
 
+from .robot_config import DriveConfig, RobotConfig, extract_robot_config  # noqa: F401
 from .validator import validate, validate_or_raise  # noqa: F401

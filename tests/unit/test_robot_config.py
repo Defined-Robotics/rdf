@@ -13,17 +13,22 @@ from defined_rdf.robot_config import DriveConfig, RobotConfig, extract_robot_con
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent.parent / "examples"
 
 
-def _find_workspace_root() -> Path:
+def _find_workspace_root() -> Path | None:
     """Walk up from this file to find the workspace root (has deliverables/)."""
     p = Path(__file__).resolve()
     while p != p.parent:
         if (p / "deliverables").is_dir():
             return p
         p = p.parent
-    raise RuntimeError("Could not find workspace root with deliverables/")
+    return None
 
 
-BOTCRATE_ROBOTS = _find_workspace_root() / "deliverables" / "botcrate" / "robots"
+_ws_root = _find_workspace_root()
+BOTCRATE_ROBOTS = _ws_root / "deliverables" / "botcrate" / "robots" if _ws_root else None
+
+needs_workspace = pytest.mark.skipif(
+    BOTCRATE_ROBOTS is None, reason="workspace root with deliverables/ not found"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -98,6 +103,7 @@ class TestRobotConfig:
 
 class TestExtractRobotConfig:
 
+    @needs_workspace
     def test_burger_cam(self):
         """burger_cam has drive + lidar + camera."""
         robot = load(BOTCRATE_ROBOTS / "burger_cam.rdf.yaml")
@@ -118,6 +124,7 @@ class TestExtractRobotConfig:
         assert config.sensor_params("rgb_camera")["resolution_width"] == 640
         assert config.sensor_params("rgb_camera")["fps"] == 30
 
+    @needs_workspace
     def test_burger(self):
         """burger has drive + lidar, no camera."""
         robot = load(BOTCRATE_ROBOTS / "burger.rdf.yaml")
@@ -127,6 +134,7 @@ class TestExtractRobotConfig:
         assert config.has_sensor("lidar_2d")
         assert config.has_sensor("rgb_camera") is False
 
+    @needs_workspace
     def test_minimal(self):
         """minimal has drive only, no sensors."""
         robot = load(BOTCRATE_ROBOTS / "minimal.rdf.yaml")
@@ -191,6 +199,7 @@ class TestExtractRobotConfig:
         assert config.has_sensor("gps")
         assert config.sensor_params("gps")["accuracy"] == 2.5
 
+    @needs_workspace
     def test_wheel_encoders_excluded_from_sensors(self):
         """wheel_encoders is part of the drive system, not a standalone sensor."""
         robot = load(BOTCRATE_ROBOTS / "burger.rdf.yaml")
